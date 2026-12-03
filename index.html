@@ -1,0 +1,1820 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f1e7">
+  <title>Eight Nights of Light</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17233c;
+      --muted: #72798a;
+      --paper: #f6f1e7;
+      --gold: #c39243;
+      --line: #e7dece;
+      --blue: #263b5c;
+      --flame: #f4a641;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 50% 35%, rgba(255, 255, 255, .86), transparent 54%),
+        var(--paper);
+      font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+    }
+
+    button { font: inherit; }
+
+    .page {
+      width: min(100% - 40px, 1040px);
+      margin: 0 auto;
+      padding: 28px 0 42px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-family: Georgia, serif;
+      font-size: 17px;
+      letter-spacing: .01em;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 35px;
+      height: 35px;
+      place-items: center;
+      border: 1px solid #d9c8a9;
+      border-radius: 50%;
+      color: var(--gold);
+      font-size: 18px;
+    }
+
+    .hebrew {
+      color: #777b83;
+      font-family: Georgia, serif;
+      font-size: 18px;
+      letter-spacing: .08em;
+    }
+
+    main { padding-top: 37px; }
+
+    .intro { text-align: center; }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: #a17b3d;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(36px, 6vw, 58px);
+      font-weight: 400;
+      letter-spacing: -.035em;
+    }
+
+    .subtitle {
+      margin: 12px auto 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .date-line {
+      min-height: 18px;
+      margin: 10px 0 0;
+      color: #96918a;
+      font-size: 12px;
+    }
+
+    .menorah-stage {
+      position: relative;
+      width: min(100%, 700px);
+      min-height: 300px;
+      margin: 25px auto 0;
+      padding: 42px 24px 0;
+    }
+
+    .holiday-decor {
+      position: absolute;
+      z-index: 0;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .holiday-icon {
+      position: absolute;
+      opacity: .62;
+      filter: drop-shadow(0 2px 3px rgba(67, 49, 30, .12));
+    }
+
+    .sufganiyah { width: 34px; height: 34px; }
+    .sufganiyah-one { top: 10px; left: 3%; transform: rotate(-12deg); }
+    .sufganiyah-two { top: 42px; left: 13%; width: 29px; height: 29px; transform: rotate(9deg); }
+    .sufganiyah-three { top: 14px; right: 14%; width: 31px; height: 31px; transform: rotate(15deg); }
+    .dreidel { width: 30px; height: 44px; }
+    .dreidel-one { top: 8px; right: 2%; transform: rotate(9deg); }
+    .dreidel-two { top: 2px; left: 26%; width: 26px; height: 40px; transform: rotate(-8deg); }
+    .dreidel-three { top: 30px; right: 26%; width: 27px; height: 41px; transform: rotate(12deg); }
+
+    .menorah-art {
+      position: absolute;
+      z-index: 1;
+      top: 0;
+      left: 24px;
+      width: calc(100% - 48px);
+      height: 100%;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .glow {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      width: 370px;
+      height: 190px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(246, 202, 124, .19), transparent 70%);
+      pointer-events: none;
+    }
+
+    .candle-row {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      align-items: end;
+      width: 100%;
+      height: 138px;
+      direction: rtl;
+    }
+
+    .candle {
+      position: relative;
+      justify-self: center;
+      width: 25px;
+      height: 105px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .candle:focus-visible, .night:focus-visible, .light-button:focus-visible,
+    .reset:focus-visible {
+      outline: 3px solid #59749d;
+      outline-offset: 4px;
+    }
+
+    .wax {
+      position: absolute;
+      bottom: 0;
+      left: 5px;
+      width: 15px;
+      height: 72px;
+      border-radius: 5px 5px 2px 2px;
+      background: linear-gradient(90deg, #d9d4c8, #fffdf7 48%, #e8e1d3);
+      box-shadow: 0 2px 3px rgba(31, 39, 51, .12);
+    }
+
+    .wax::before {
+      position: absolute;
+      top: 0;
+      right: 2px;
+      width: 4px;
+      height: 8px;
+      border-radius: 0 0 3px 3px;
+      background: inherit;
+      content: "";
+    }
+
+    .wax-drop {
+      position: absolute;
+      z-index: 1;
+      top: 0;
+      right: -1px;
+      width: 4px;
+      height: 7px;
+      border-radius: 50% 50% 60% 60%;
+      background: inherit;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .candle.is-lit .wax-drop, .shamash.is-lit .wax-drop {
+      animation: wax-drop-fall 2.6s ease-in infinite;
+    }
+
+    .candle:nth-child(3n + 1) .wax-drop { animation-delay: -.6s; }
+    .candle:nth-child(3n + 2) .wax-drop { animation-delay: -1.3s; }
+    .shamash .wax-drop { animation-delay: -.9s; }
+
+    @keyframes wax-drop-fall {
+      0%, 14% { opacity: 0; transform: translateY(0) scale(.65); }
+      24% { opacity: .95; transform: translateY(2px) scale(.85); }
+      84% { opacity: .9; transform: translateY(70px) scale(1); }
+      100% { opacity: 0; transform: translateY(80px) scale(.75); }
+    }
+
+    .wax::after {
+      position: absolute;
+      top: 0;
+      right: 2px;
+      width: 3px;
+      height: 4px;
+      border-radius: 0 0 3px 3px;
+      background: rgba(255, 255, 255, .36);
+      content: "";
+    }
+
+    .candle:nth-child(1) .wax { background: linear-gradient(90deg, #315c84, #b8d9ef 48%, #487aa4); }
+    .candle:nth-child(2) .wax { background: linear-gradient(90deg, #91464a, #f0aaa0 48%, #a95458); }
+    .candle:nth-child(3) .wax { background: linear-gradient(90deg, #514481, #c0ace4 48%, #685597); }
+    .candle:nth-child(4) .wax { background: linear-gradient(90deg, #34705e, #a4d2b4 48%, #47816b); }
+    .candle:nth-child(5) .wax { background: linear-gradient(90deg, #3e65a1, #b5c9ef 48%, #547bb4); }
+    .candle:nth-child(6) .wax { background: linear-gradient(90deg, #9b4772, #efacc9 48%, #ad5480); }
+    .candle:nth-child(7) .wax { background: linear-gradient(90deg, #8e6a31, #f0d48f 48%, #a58042); }
+    .candle:nth-child(8) .wax { background: linear-gradient(90deg, #277279, #a5dbd5 48%, #39888b); }
+
+    .wick {
+      position: absolute;
+      top: -8px;
+      left: 7px;
+      width: 2px;
+      height: 9px;
+      border-radius: 2px;
+      background: #66503a;
+    }
+
+    .flame {
+      position: absolute;
+      z-index: 2;
+      top: -26px;
+      left: 2px;
+      width: 12px;
+      height: 19px;
+      border-radius: 70% 30% 65% 35%;
+      background: linear-gradient(155deg, #fff4bd 3%, #ffc55c 49%, #ed7a2c);
+      box-shadow: 0 0 17px 5px rgba(248, 177, 69, .25);
+      opacity: 0;
+      transform: rotate(45deg) scale(.5);
+      transform-origin: 50% 100%;
+      transition: opacity .3s ease, transform .35s ease;
+    }
+
+    .candle.is-lit .wax { animation: candle-melt 90s linear forwards; }
+
+    .flame::after {
+      position: absolute;
+      bottom: 2px;
+      left: 3px;
+      width: 4px;
+      height: 9px;
+      border-radius: 50% 50% 45% 45%;
+      background: rgba(255, 251, 218, .92);
+      content: "";
+    }
+
+    .candle.is-lit .flame, .shamash.is-lit .flame {
+      opacity: 1;
+      transform: rotate(45deg) scale(1);
+      animation: flicker 1.15s ease-in-out infinite alternate;
+    }
+
+    .candle:nth-child(3n + 1) .flame { animation-delay: -.35s; }
+    .candle:nth-child(3n + 2) .flame { animation-delay: -.8s; }
+    .shamash .flame { animation-delay: -.55s; }
+
+    .shamash.is-lit .wax { animation: shamash-melt 90s linear forwards; }
+
+    @keyframes candle-melt {
+      from { height: 72px; }
+      to { height: 58px; }
+    }
+
+    @keyframes shamash-melt {
+      from { height: 84px; }
+      to { height: 68px; }
+    }
+
+
+    @keyframes flicker {
+      0% { filter: brightness(.92); transform: translate(-1px, 0) rotate(39deg) scale(.92, .96); }
+      45% { filter: brightness(1.12); transform: translate(1px, -1px) rotate(52deg) scale(1.06, 1.09); }
+      100% { filter: brightness(.98); transform: translate(0, 0) rotate(42deg) scale(.97, 1.02); }
+    }
+
+    @keyframes flame-core {
+      from { opacity: .8; transform: translateX(-.5px) scaleY(.9); }
+      to { opacity: 1; transform: translateX(.5px) scaleY(1.05); }
+    }
+
+    .candle.is-lit .flame::after, .shamash.is-lit .flame::after {
+      animation: flame-core .55s ease-in-out infinite alternate;
+    }
+
+    .candle-number {
+      position: absolute;
+      right: 0;
+      bottom: -23px;
+      left: 0;
+      color: #98928a;
+      font-size: 10px;
+      text-align: center;
+    }
+
+    .shamash {
+      position: absolute;
+      z-index: 3;
+      bottom: 147px;
+      left: 50%;
+      width: 25px;
+      height: 105px;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .shamash-pillar {
+      position: absolute;
+      z-index: 2;
+      top: 153px;
+      left: 50%;
+      width: 15px;
+      height: 62px;
+      transform: translateX(-50%);
+      border: 1px solid rgba(126, 87, 34, .6);
+      border-radius: 3px 3px 2px 2px;
+      background: linear-gradient(90deg, #805d2d, #c6974a 24%, #f0d18a 48%, #c29243 74%, #805d2d);
+      box-shadow: inset 0 0 0 1px rgba(255, 242, 195, .38), 0 2px 3px rgba(31, 39, 51, .14);
+      pointer-events: none;
+    }
+
+    .shamash-pillar::before {
+      position: absolute;
+      top: 4px;
+      bottom: 8px;
+      left: 5px;
+      width: 2px;
+      border-radius: 2px;
+      background: rgba(255, 245, 204, .62);
+      content: "";
+    }
+
+    .shamash-pillar::after {
+      position: absolute;
+      right: -5px;
+      bottom: -3px;
+      left: -5px;
+      height: 8px;
+      border: 1px solid #aa7f3e;
+      border-radius: 1px 1px 40% 40%;
+      background: linear-gradient(90deg, #92703a, #e0bf7a 48%, #a77c3b);
+      content: "";
+    }
+
+    .shamash .wax { height: 84px; background: linear-gradient(90deg, #c9a35f, #f8e0a7 48%, #d2ae6c); }
+
+    .match {
+      position: absolute;
+      z-index: 4;
+      top: 0;
+      left: 50%;
+      width: 12px;
+      height: 44px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      transition: left .36s ease-in-out, top .36s ease-in-out, opacity .18s ease;
+    }
+
+    .match.is-visible { opacity: 1; }
+
+    .match::before {
+      position: absolute;
+      top: 3px;
+      left: 4px;
+      width: 5px;
+      height: 9px;
+      border-radius: 4px 4px 3px 3px;
+      background: linear-gradient(90deg, #a84629, #e99443);
+      content: "";
+    }
+
+    .match::after {
+      position: absolute;
+      top: 11px;
+      left: 5px;
+      width: 3px;
+      height: 31px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, #9b6538, #e0b576 55%, #a87945);
+      content: "";
+    }
+
+    .match-flame {
+      position: absolute;
+      top: -7px;
+      left: 3px;
+      width: 9px;
+      height: 13px;
+      border-radius: 70% 30% 65% 35%;
+      background: linear-gradient(155deg, #fff4bd 3%, #ffc55c 49%, #ed7a2c);
+      box-shadow: 0 0 14px 5px rgba(248, 177, 69, .35);
+      transform: rotate(45deg);
+    }
+
+    .manual-lighting {
+      position: relative;
+      z-index: 6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: min(100%, 360px);
+      margin-top: 20px;
+    }
+
+    .manual-instructions, .manual-match-status {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .match-playground {
+      position: relative;
+      width: min(100%, 340px);
+      height: 92px;
+      margin: 9px 0 5px;
+      border: 1px solid #e7dece;
+      border-radius: 8px;
+      background: radial-gradient(ellipse at 50% 100%, rgba(226, 205, 166, .2), transparent 70%);
+    }
+
+    .matchbox {
+      position: absolute;
+      top: 24px;
+      left: 18px;
+      width: 132px;
+      height: 44px;
+      border: 1px solid #c29a55;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #344d70, #203652);
+      box-shadow: 0 3px 7px rgba(23, 35, 60, .2);
+      transition: box-shadow .2s, transform .2s;
+    }
+
+    .matchbox::before {
+      position: absolute;
+      inset: 3px;
+      border: 1px solid rgba(228, 198, 139, .5);
+      border-radius: 2px;
+      content: "";
+    }
+
+    .matchbox::after {
+      position: absolute;
+      top: -5px;
+      right: -9px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff4bf 0 14%, #f6b24e 15% 30%, transparent 65%);
+      opacity: 0;
+      content: "";
+      transition: opacity .12s;
+    }
+
+    .matchbox.is-struck {
+      box-shadow: 0 0 18px rgba(244, 166, 65, .52), 0 3px 7px rgba(23, 35, 60, .2);
+      transform: translateY(1px);
+    }
+
+    .matchbox.is-rubbing .matchbox-striker { filter: brightness(1.5); }
+
+    .matchbox.is-struck::after {
+      opacity: 1;
+      animation: striker-flash .42s ease-out both;
+    }
+
+    .matchbox.is-struck .matchbox-striker { animation: striker-scrape .42s ease-out; }
+
+    .strike-sparks {
+      position: absolute;
+      z-index: 4;
+      top: 50%;
+      right: 8px;
+      width: 0;
+      height: 0;
+      pointer-events: none;
+    }
+
+    .strike-sparks i {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3px;
+      height: 7px;
+      border-radius: 2px;
+      background: linear-gradient(180deg, #fff8cc, #ffad38);
+      opacity: 0;
+    }
+
+    .matchbox.is-struck .strike-sparks i { animation: spark-burst .42s ease-out both; }
+    .strike-sparks i:nth-child(1) { --spark-x: -12px; --spark-y: -13px; }
+    .strike-sparks i:nth-child(2) { --spark-x: 1px; --spark-y: -18px; }
+    .strike-sparks i:nth-child(3) { --spark-x: 12px; --spark-y: -11px; }
+    .strike-sparks i:nth-child(4) { --spark-x: -16px; --spark-y: 1px; }
+    .strike-sparks i:nth-child(5) { --spark-x: 15px; --spark-y: 3px; }
+    .strike-sparks i:nth-child(6) { --spark-x: -10px; --spark-y: 13px; }
+    .strike-sparks i:nth-child(7) { --spark-x: 8px; --spark-y: 14px; }
+
+    @keyframes spark-burst {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(.3) rotate(0deg); }
+      18% { opacity: 1; }
+      100% { opacity: 0; transform: translate(var(--spark-x), var(--spark-y)) scale(.15) rotate(150deg); }
+    }
+
+    @keyframes striker-flash {
+      0% { transform: scale(.35); }
+      35% { transform: scale(1.35); }
+      100% { transform: scale(.7); }
+    }
+
+    @keyframes striker-scrape {
+      0%, 100% { filter: brightness(1); }
+      25%, 65% { filter: brightness(1.8); }
+    }
+
+    .matchbox-label {
+      position: absolute;
+      top: 13px;
+      left: 12px;
+      color: #f2dfb6;
+      font-family: Georgia, serif;
+      font-size: 11px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .matchbox-mark {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      color: #d7b66f;
+      font-size: 15px;
+    }
+
+    .matchbox-striker {
+      position: absolute;
+      top: 5px;
+      right: 4px;
+      bottom: 5px;
+      width: 7px;
+      border-radius: 2px;
+      background: repeating-linear-gradient(0deg, #b6905c 0 2px, #e6cca1 2px 3px);
+    }
+
+    .drag-match {
+      position: absolute;
+      z-index: 2;
+      top: 36px;
+      left: 180px;
+      width: 105px;
+      height: 22px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .drag-match:focus-visible {
+      outline: 2px solid #59749d;
+      outline-offset: 4px;
+    }
+
+    .drag-match.is-dragging {
+      position: fixed;
+      z-index: 1000;
+      cursor: grabbing;
+    }
+
+    .drag-match.is-parked {
+      z-index: 20;
+      cursor: grab;
+    }
+
+    .drag-match-stick {
+      position: absolute;
+      top: 9px;
+      left: 3px;
+      width: 78px;
+      height: 4px;
+      border-radius: 3px;
+      background: linear-gradient(180deg, #eccb91, #a56d38);
+      box-shadow: 0 1px 2px rgba(31, 39, 51, .25);
+    }
+
+    .drag-match-stick::after {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 0;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #8b6948, #493b31 48%, #211e1b);
+      content: "";
+    }
+
+    .drag-match.is-lit .drag-match-stick::after {
+      animation: char-match 18s linear forwards;
+    }
+
+    .drag-match.is-crumbling .drag-match-stick::after { width: 100%; }
+
+    .drag-match-head {
+      position: absolute;
+      top: 6px;
+      left: 76px;
+      width: 11px;
+      height: 10px;
+      border-radius: 55% 45% 45% 55%;
+      background: linear-gradient(180deg, #d87348, #8e3f31);
+      transition: background .3s, transform .3s;
+    }
+
+    .drag-match-head::after {
+      position: absolute;
+      top: -2px;
+      right: -2px;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: #2b2622;
+      box-shadow: -4px 4px 0 #443a32, 3px -3px 0 #39312b;
+      opacity: 0;
+      content: "";
+    }
+
+    .drag-match.is-lit .drag-match-head {
+      animation: char-match-head 18s linear forwards;
+    }
+
+    .drag-match.is-crumbling .drag-match-head {
+      background: #201d1b;
+      transform: scale(.65);
+    }
+
+    .drag-match.is-crumbling .drag-match-head::after {
+      animation: crumble-match .85s ease-out forwards;
+    }
+
+    .drag-match-flame {
+      position: absolute;
+      top: -5px;
+      left: 77px;
+      width: 12px;
+      height: 15px;
+      border-radius: 65% 35% 65% 35%;
+      background: linear-gradient(155deg, #fff4bd 3%, #ffc55c 49%, #ed7a2c);
+      box-shadow: 0 0 14px 5px rgba(248, 177, 69, .4);
+      opacity: 0;
+      transform: rotate(45deg) scale(.5);
+      transition: opacity .2s, transform .2s;
+    }
+
+    .drag-match.is-lit .drag-match-flame {
+      opacity: 1;
+      transform: rotate(45deg) scale(1);
+      animation: flicker 1.15s ease-in-out infinite alternate, dim-match-flame 18s linear forwards;
+    }
+
+    .drag-match.is-crumbling .drag-match-flame { opacity: 0; transform: rotate(45deg) scale(.2); }
+
+    @keyframes char-match {
+      0% { width: 0; }
+      100% { width: 100%; }
+    }
+
+    @keyframes char-match-head {
+      0% { background: linear-gradient(180deg, #d87348, #8e3f31); transform: scale(1); }
+      75% { background: #48392f; transform: scale(.92); }
+      100% { background: #201d1b; transform: scale(.72); }
+    }
+
+    @keyframes dim-match-flame {
+      0%, 70% { opacity: 1; }
+      88% { opacity: .7; }
+      100% { opacity: .25; }
+    }
+
+    @keyframes crumble-match {
+      0% { opacity: 0; transform: translate(0, 0) scale(.5); }
+      18% { opacity: 1; }
+      100% { opacity: 0; transform: translate(13px, -12px) scale(.15); }
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 1px;
+    }
+
+    .night-label {
+      margin: 0 0 12px;
+      color: #77798a;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .night-picker {
+      display: flex;
+      justify-content: center;
+      gap: 9px;
+    }
+
+    .night {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border: 1px solid #e3dacb;
+      border-radius: 50%;
+      color: #6f7480;
+      background: rgba(255, 255, 255, .5);
+      cursor: pointer;
+      transition: background .2s, color .2s, border-color .2s, transform .2s;
+    }
+
+    .night:hover { transform: translateY(-2px); border-color: #c7a86f; }
+    .night[aria-pressed="true"] { border-color: var(--blue); color: white; background: var(--blue); }
+    .night.is-done:not([aria-pressed="true"]) { border-color: #d3b77f; color: #9b7738; }
+
+    .light-button {
+      min-width: 204px;
+      min-height: 49px;
+      margin-top: 23px;
+      padding: 0 23px;
+      border: 0;
+      border-radius: 3px;
+      color: #fffdf8;
+      background: var(--blue);
+      box-shadow: 0 5px 15px rgba(27, 44, 71, .13);
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+    }
+
+    .light-button:hover:not(:disabled) { transform: translateY(-2px); background: #344d72; }
+    .light-button:disabled { cursor: default; opacity: .7; }
+
+    .progress {
+      margin: 16px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .progress strong { color: #9a7639; font-weight: 600; }
+
+    .footer {
+      display: flex;
+      justify-content: center;
+      margin-top: 30px;
+    }
+
+    .reset {
+      padding: 7px 10px;
+      border: 0;
+      color: #92909a;
+      background: transparent;
+      font-size: 11px;
+      text-decoration: underline;
+      text-decoration-color: #d3cbbb;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    .message {
+      min-height: 24px;
+      margin: 10px 0 0;
+      color: #9a7639;
+      font-family: Georgia, serif;
+      font-size: 16px;
+      text-align: center;
+    }
+
+    .dreidel-game {
+      width: min(100%, 480px);
+      margin: 22px auto 0;
+      padding: 22px 18px 18px;
+      border: 1px solid #e8dfd1;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #fffdfa, #f8f2e8);
+      box-shadow: 0 8px 26px rgba(67, 49, 30, .06);
+      text-align: center;
+    }
+
+    .dreidel-title {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 26px;
+      font-weight: 400;
+    }
+
+    .dreidel-description {
+      margin: 8px auto 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .dreidel-play-area {
+      position: relative;
+      display: grid;
+      height: 166px;
+      margin: 5px 0 0;
+      place-items: center;
+      perspective: 600px;
+    }
+
+    .dreidel-play-area::after {
+      position: absolute;
+      bottom: 31px;
+      left: 50%;
+      width: 75px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(57, 48, 37, .13);
+      content: "";
+      filter: blur(4px);
+      transform: translateX(-50%);
+    }
+
+    .dreidel-model {
+      position: relative;
+      z-index: 1;
+      width: 100px;
+      height: 120px;
+      margin-top: -22px;
+      transform: rotateZ(var(--rest-tilt, 0deg)) rotateY(var(--face-angle, 0deg));
+      transform-origin: 50% 118px;
+      transform-style: preserve-3d;
+    }
+
+    .dreidel-model.is-spinning {
+      animation: spin-dreidel 2.2s cubic-bezier(.16, .7, .18, 1) forwards;
+    }
+
+    .dreidel-stem {
+      position: absolute;
+      top: 1px;
+      left: 50%;
+      width: 12px;
+      height: 32px;
+      transform: translateX(-50%);
+      transform-style: preserve-3d;
+    }
+
+    .dreidel-stem-face {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: 5.3px;
+      height: 32px;
+      margin-left: -2.65px;
+      border-radius: 2px 2px 0 0;
+      background: linear-gradient(90deg, #90672f, #f0d48d 48%, #b48641);
+      backface-visibility: hidden;
+      box-shadow: inset 0 0 0 1px rgba(255, 246, 213, .24);
+    }
+
+    .dreidel-stem-side-0 { transform: rotateY(0deg) translateZ(5px); }
+    .dreidel-stem-side-1 { transform: rotateY(45deg) translateZ(5px); }
+    .dreidel-stem-side-2 { transform: rotateY(90deg) translateZ(5px); }
+    .dreidel-stem-side-3 { transform: rotateY(135deg) translateZ(5px); }
+    .dreidel-stem-side-4 { transform: rotateY(180deg) translateZ(5px); }
+    .dreidel-stem-side-5 { transform: rotateY(225deg) translateZ(5px); }
+    .dreidel-stem-side-6 { transform: rotateY(270deg) translateZ(5px); }
+    .dreidel-stem-side-7 { transform: rotateY(315deg) translateZ(5px); }
+
+    .dreidel-cube {
+      position: absolute;
+      top: 33px;
+      left: 50%;
+      width: 54px;
+      height: 58px;
+      margin-left: -27px;
+      transform-style: preserve-3d;
+    }
+
+    .dreidel-point {
+      position: absolute;
+      top: 91px;
+      left: 50%;
+      width: 54px;
+      height: 38px;
+      margin-left: -27px;
+      transform-style: preserve-3d;
+    }
+
+    .dreidel-point-face {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 54px;
+      height: 38px;
+      background: linear-gradient(180deg, #e0bf7a, #a77c3b);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: 50% 0;
+      backface-visibility: hidden;
+    }
+
+    .dreidel-point-front { transform: rotateY(0deg) translateZ(27px) rotateX(-45deg); }
+    .dreidel-point-right { transform: rotateY(90deg) translateZ(27px) rotateX(-45deg); }
+    .dreidel-point-back { transform: rotateY(180deg) translateZ(27px) rotateX(-45deg); }
+    .dreidel-point-left { transform: rotateY(-90deg) translateZ(27px) rotateX(-45deg); }
+
+    .dreidel-face {
+      position: absolute;
+      display: grid;
+      width: 54px;
+      height: 58px;
+      place-items: center;
+      border: 2px solid #d5b66e;
+      border-radius: 7px 7px 3px 3px;
+      color: #fff8e9;
+      font-family: Georgia, serif;
+      font-size: 31px;
+      line-height: 1;
+      backface-visibility: hidden;
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .16);
+    }
+
+    .dreidel-face-front { background: linear-gradient(145deg, #537397, #294260); transform: translateZ(27px); }
+    .dreidel-face-right { background: linear-gradient(145deg, #d19a57, #895532); transform: rotateY(90deg) translateZ(27px); }
+    .dreidel-face-back { background: linear-gradient(145deg, #788b68, #45583d); transform: rotateY(180deg) translateZ(27px); }
+    .dreidel-face-left { background: linear-gradient(145deg, #bd6674, #783c4a); transform: rotateY(-90deg) translateZ(27px); }
+
+    .dreidel-spin-button {
+      min-width: 154px;
+      min-height: 42px;
+      padding: 0 20px;
+      border: 1px solid #b99350;
+      border-radius: 4px;
+      color: #fffaf0;
+      background: linear-gradient(180deg, #b38b49, #8e6a35);
+      box-shadow: 0 4px 11px rgba(74, 54, 27, .12);
+      cursor: pointer;
+      transition: transform .2s, filter .2s;
+    }
+
+    .dreidel-spin-button:hover:not(:disabled) { filter: brightness(1.06); transform: translateY(-2px); }
+    .dreidel-spin-button:disabled { cursor: default; opacity: .7; }
+    .dreidel-spin-button:focus-visible { outline: 3px solid #59749d; outline-offset: 4px; }
+
+    .dreidel-result {
+      min-height: 20px;
+      margin: 10px 0 0;
+      color: #8d6a35;
+      font-family: Georgia, serif;
+      font-size: 15px;
+    }
+
+    @keyframes spin-dreidel {
+      0% { transform: rotateZ(var(--spin-start-tilt, 0deg)) rotateY(var(--spin-from, 0deg)); }
+      14% { transform: rotateZ(0deg) rotateY(var(--spin-from, 0deg)); }
+      58% { transform: rotateZ(3deg) rotateX(4deg) rotateY(calc(var(--spin-from, 0deg) + 1440deg)); }
+      74% { transform: rotateZ(-8deg) rotateX(-5deg) rotateY(calc(var(--spin-end) - 28deg)); }
+      87% { transform: rotateZ(97deg) rotateX(4deg) rotateY(calc(var(--spin-end) + 8deg)); }
+      94% { transform: rotateZ(84deg) rotateX(-2deg) rotateY(calc(var(--spin-end) - 3deg)); }
+      100% { transform: rotateZ(90deg) rotateY(var(--spin-end)); }
+    }
+
+    @media (max-width: 560px) {
+      .page { width: min(100% - 28px, 440px); padding-top: 19px; }
+      header { padding-bottom: 18px; }
+      .brand { font-size: 15px; }
+      .hebrew { font-size: 15px; }
+      main { padding-top: 30px; }
+      .menorah-stage { min-height: 290px; margin-top: 25px; padding: 36px 4px 0; }
+      .menorah-art { left: 4px; width: calc(100% - 8px); }
+      .candle-row { height: 138px; }
+      .candle { transform: scale(.83); transform-origin: bottom center; }
+      .shamash { bottom: 142px; transform: translateX(-50%) scale(.83); transform-origin: bottom center; }
+      .shamash-pillar { top: 148px; height: 60px; }
+      .night-picker { gap: 6px; }
+      .night { width: 34px; height: 34px; font-size: 13px; }
+      .controls { margin-top: 3px; }
+      .dreidel-game { padding: 20px 14px 16px; }
+    }
+
+    @media (max-width: 320px) {
+      .matchbox { left: 12px; width: 116px; }
+      .drag-match { left: 130px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .candle.is-lit .flame, .shamash.is-lit .flame,
+      .candle.is-lit .flame::after, .shamash.is-lit .flame::after { animation: none !important; }
+      .candle.is-lit .wax, .candle.is-lit .wick, .candle.is-lit .wax-drop,
+      .shamash.is-lit .wax, .shamash.is-lit .wick, .shamash.is-lit .wax-drop { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand"><span class="brand-mark" aria-hidden="true">✦</span><span>Eight Nights of Light</span></div>
+      <div class="hebrew" lang="he" dir="rtl" aria-label="Happy Hanukkah">חנוכה שמח</div>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">A little more light, each night</p>
+        <h1 id="page-title">Happy Hanukkah</h1>
+        <p class="subtitle">Click any candle to light it, or choose a night to light the rest.<br>May each evening bring warmth and wonder.</p>
+        <p class="date-line" id="today"></p>
+      </section>
+
+      <section class="menorah-stage" aria-label="Hanukkiah">
+        <div class="holiday-decor" aria-hidden="true">
+          <svg class="holiday-icon sufganiyah sufganiyah-one" viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="15" fill="#d88a76"></circle>
+            <ellipse cx="14" cy="12" rx="8" ry="4" fill="#f3c8a9" opacity=".6"></ellipse>
+            <circle cx="23" cy="21" r="3.5" fill="#a84452"></circle>
+            <circle cx="9" cy="18" r="1.5" fill="#fff5dc"></circle><circle cx="16" cy="26" r="1.5" fill="#fff5dc"></circle><circle cx="25" cy="12" r="1.5" fill="#fff5dc"></circle>
+          </svg>
+          <svg class="holiday-icon sufganiyah sufganiyah-two" viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="15" fill="#e1a15e"></circle>
+            <ellipse cx="14" cy="12" rx="8" ry="4" fill="#f8d69c" opacity=".62"></ellipse>
+            <circle cx="22" cy="21" r="3.5" fill="#b34f4d"></circle>
+            <circle cx="9" cy="18" r="1.5" fill="#fff5dc"></circle><circle cx="16" cy="26" r="1.5" fill="#fff5dc"></circle><circle cx="25" cy="12" r="1.5" fill="#fff5dc"></circle>
+          </svg>
+          <svg class="holiday-icon sufganiyah sufganiyah-three" viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="15" fill="#cb7180"></circle>
+            <ellipse cx="14" cy="12" rx="8" ry="4" fill="#f3bfd0" opacity=".62"></ellipse>
+            <circle cx="23" cy="21" r="3.5" fill="#9e3f56"></circle>
+            <circle cx="9" cy="18" r="1.5" fill="#fff5dc"></circle><circle cx="16" cy="26" r="1.5" fill="#fff5dc"></circle><circle cx="25" cy="12" r="1.5" fill="#fff5dc"></circle>
+          </svg>
+          <svg class="holiday-icon dreidel dreidel-one" viewBox="0 0 32 48">
+            <path d="M16 1v8M10 8h12l8 13-7 14H9L2 21z" fill="#45678b" stroke="#304c6c" stroke-width="1.5"></path>
+            <path d="M16 35v11" stroke="#b48b4b" stroke-width="3" stroke-linecap="round"></path>
+            <text x="16" y="27" fill="#fff8e9" font-size="14" font-family="Georgia,serif" text-anchor="middle">נ</text>
+          </svg>
+          <svg class="holiday-icon dreidel dreidel-two" viewBox="0 0 32 48">
+            <path d="M16 1v8M10 8h12l8 13-7 14H9L2 21z" fill="#b77a43" stroke="#8f5c34" stroke-width="1.5"></path>
+            <path d="M16 35v11" stroke="#45678b" stroke-width="3" stroke-linecap="round"></path>
+            <text x="16" y="27" fill="#fff8e9" font-size="14" font-family="Georgia,serif" text-anchor="middle">ג</text>
+          </svg>
+          <svg class="holiday-icon dreidel dreidel-three" viewBox="0 0 32 48">
+            <path d="M16 1v8M10 8h12l8 13-7 14H9L2 21z" fill="#778c63" stroke="#596d48" stroke-width="1.5"></path>
+            <path d="M16 35v11" stroke="#b48b4b" stroke-width="3" stroke-linecap="round"></path>
+            <text x="16" y="27" fill="#fff8e9" font-size="14" font-family="Georgia,serif" text-anchor="middle">ה</text>
+          </svg>
+        </div>
+        <svg class="menorah-art" viewBox="0 0 700 300" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="brass" x1="0" x2="1">
+              <stop offset="0" stop-color="#85612f"></stop>
+              <stop offset=".48" stop-color="#e0bf7a"></stop>
+              <stop offset="1" stop-color="#a77c3b"></stop>
+            </linearGradient>
+            <linearGradient id="enamel" x1="0" x2="1">
+              <stop offset="0" stop-color="#263b5c"></stop>
+              <stop offset=".5" stop-color="#526d8a"></stop>
+              <stop offset="1" stop-color="#263b5c"></stop>
+            </linearGradient>
+            <filter id="soft-shadow" x="-.3" y="-.3" width="1.6" height="1.8">
+              <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#4c3b20" flood-opacity=".17"></feDropShadow>
+            </filter>
+          </defs>
+          <ellipse cx="350" cy="275" rx="118" ry="8" fill="#58472e" opacity=".1"></ellipse>
+          <g fill="none" stroke="url(#brass)" stroke-linecap="round" stroke-linejoin="round" filter="url(#soft-shadow)">
+            <path d="M350 215 C305 205 190 194 43.75 180" stroke-width="8"></path>
+            <path d="M350 215 C315 205 235 194 131.25 180" stroke-width="8"></path>
+            <path d="M350 215 C326 204 280 193 218.75 180" stroke-width="8"></path>
+            <path d="M350 215 C342 202 328 191 306.25 180" stroke-width="8"></path>
+            <path d="M350 215 C358 202 372 191 393.75 180" stroke-width="8"></path>
+            <path d="M350 215 C374 204 420 193 481.25 180" stroke-width="8"></path>
+            <path d="M350 215 C385 205 465 194 568.75 180" stroke-width="8"></path>
+            <path d="M350 215 C395 205 510 194 656.25 180" stroke-width="8"></path>
+            <path d="M350 252 C329 252 309 258 296 267 H404 C391 258 371 252 350 252Z" stroke-width="7"></path>
+          </g>
+          <g stroke="url(#brass)" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M350 158 V257" fill="none" stroke-width="12"></path>
+            <path d="M350 160 V211" fill="none" stroke="url(#enamel)" stroke-width="5"></path>
+            <path d="M338 150h24l-3 8h-18z" fill="url(#enamel)" stroke-width="2"></path>
+            <circle cx="350" cy="215" r="9" fill="url(#enamel)" stroke-width="2"></circle>
+          </g>
+          <g fill="url(#enamel)" stroke="url(#brass)" stroke-width="2">
+            <path d="M33.75 179h20l-3 8h-14z"></path>
+            <path d="M121.25 179h20l-3 8h-14z"></path>
+            <path d="M208.75 179h20l-3 8h-14z"></path>
+            <path d="M296.25 179h20l-3 8h-14z"></path>
+            <path d="M383.75 179h20l-3 8h-14z"></path>
+            <path d="M471.25 179h20l-3 8h-14z"></path>
+            <path d="M558.75 179h20l-3 8h-14z"></path>
+            <path d="M646.25 179h20l-3 8h-14z"></path>
+          </g>
+          <g fill="none" stroke="url(#brass)" stroke-width="2">
+            <path d="M350 220l11 11-11 11-11-11z"></path>
+            <path d="M350 224v14M343 231h14"></path>
+          </g>
+          <g fill="none" stroke-linecap="round">
+            <path d="M350 240V260" stroke="#805d2d" stroke-width="8"></path>
+            <path d="M350 240V260" stroke="url(#brass)" stroke-width="5"></path>
+            <path d="M348.5 244V257" stroke="#f4dda5" stroke-width="1"></path>
+          </g>
+        </svg>
+        <div class="glow" aria-hidden="true"></div>
+        <div class="shamash-pillar" aria-hidden="true"></div>
+        <div class="shamash" id="shamash" aria-label="Shamash, helper candle">
+          <span class="wax" aria-hidden="true"><span class="flame" aria-hidden="true"></span><span class="wick" aria-hidden="true"></span><span class="wax-drop"></span></span>
+        </div>
+        <div class="candle-row" id="candle-row" role="group" aria-label="Eight Hanukkah candles"></div>
+        <div class="match" id="match" aria-hidden="true"><span class="match-flame"></span></div>
+      </section>
+
+      <section class="controls" aria-label="Night selection and candle lighting">
+        <p class="night-label">Choose a night</p>
+        <div class="night-picker" id="night-picker" role="group" aria-label="Select Hanukkah night"></div>
+        <button class="light-button" id="light-button" type="button">Light tonight's candles</button>
+        <div class="manual-lighting" role="group" aria-label="Light a candle with a match">
+          <p class="manual-instructions" id="manual-match-instructions">Swipe the match head across the striped striker; just dropping it on the box will not make a spark. Each swipe has a 1-in-3 chance to light it. Then hover the lit tip near an unlit wick.</p>
+          <div class="match-playground" id="match-playground">
+            <div class="matchbox" id="matchbox" aria-hidden="true">
+              <span class="matchbox-label">Festival lights</span>
+              <span class="matchbox-mark" aria-hidden="true">✦</span>
+              <span class="matchbox-striker" aria-hidden="true"></span>
+              <span class="strike-sparks" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              </span>
+            </div>
+            <button class="drag-match" id="drag-match" type="button" aria-pressed="false" aria-describedby="manual-match-instructions manual-match-status">
+              <span class="drag-match-stick" aria-hidden="true"></span>
+              <span class="drag-match-head" aria-hidden="true"></span>
+              <span class="drag-match-flame" aria-hidden="true"></span>
+            </button>
+          </div>
+          <p class="manual-match-status" id="manual-match-status" aria-live="polite">No swipes yet. Swipe the match head across the striped striker to try.</p>
+        </div>
+        <p class="progress" id="progress" aria-live="polite"></p>
+        <p class="message" id="message" aria-live="polite"></p>
+      </section>
+
+      <section class="dreidel-game" aria-labelledby="dreidel-title">
+        <h2 class="dreidel-title" id="dreidel-title">Spin the dreidel</h2>
+        <p class="dreidel-description">Give it a spin and see which Hebrew letter lands facing up.</p>
+        <div class="dreidel-play-area" id="dreidel-play-area" role="img" aria-label="Dreidel showing נ, Nun">
+          <div class="dreidel-model" id="dreidel-model" aria-hidden="true">
+            <span class="dreidel-stem">
+              <span class="dreidel-stem-face dreidel-stem-side-0"></span>
+              <span class="dreidel-stem-face dreidel-stem-side-1"></span>
+              <span class="dreidel-stem-face dreidel-stem-side-2"></span>
+              <span class="dreidel-stem-face dreidel-stem-side-3"></span>
+              <span class="dreidel-stem-face dreidel-stem-side-4"></span>
+              <span class="dreidel-stem-face dreidel-stem-side-5"></span>
+              <span class="dreidel-stem-face dreidel-stem-side-6"></span>
+              <span class="dreidel-stem-face dreidel-stem-side-7"></span>
+            </span>
+            <div class="dreidel-cube">
+              <div class="dreidel-face dreidel-face-front"><span lang="he" dir="rtl">נ</span></div>
+              <div class="dreidel-face dreidel-face-right"><span lang="he" dir="rtl">ג</span></div>
+              <div class="dreidel-face dreidel-face-back"><span lang="he" dir="rtl">ה</span></div>
+              <div class="dreidel-face dreidel-face-left"><span lang="he" dir="rtl">פ</span></div>
+            </div>
+            <span class="dreidel-point">
+              <span class="dreidel-point-face dreidel-point-front"></span>
+              <span class="dreidel-point-face dreidel-point-right"></span>
+              <span class="dreidel-point-face dreidel-point-back"></span>
+              <span class="dreidel-point-face dreidel-point-left"></span>
+            </span>
+          </div>
+        </div>
+        <button class="dreidel-spin-button" id="spin-dreidel" type="button">Spin dreidel</button>
+        <p class="dreidel-result" id="dreidel-result" aria-live="polite">Ready for a spin?</p>
+      </section>
+
+      <footer class="footer">
+        <button class="reset" id="reset-button" type="button">Start over</button>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    (() => {
+      const STORAGE_KEY = "eight-nights-of-light-v1";
+      const CANDLE_STORAGE_KEY = "eight-nights-of-light-candles-v1";
+      const MANUAL_MATCH_BURN_TIME = 18000;
+      const candleRow = document.getElementById("candle-row");
+      const nightPicker = document.getElementById("night-picker");
+      const lightButton = document.getElementById("light-button");
+      const progress = document.getElementById("progress");
+      const message = document.getElementById("message");
+      const shamash = document.getElementById("shamash");
+      const match = document.getElementById("match");
+      const manualMatch = document.getElementById("drag-match");
+      const matchbox = document.getElementById("matchbox");
+      const manualMatchStatus = document.getElementById("manual-match-status");
+      const stage = document.querySelector(".menorah-stage");
+      const resetButton = document.getElementById("reset-button");
+      const dreidelPlayArea = document.getElementById("dreidel-play-area");
+      const dreidelModel = document.getElementById("dreidel-model");
+      const dreidelSpinButton = document.getElementById("spin-dreidel");
+      const dreidelResult = document.getElementById("dreidel-result");
+      const dreidelFaces = [
+        { letter: "נ", name: "Nun" },
+        { letter: "ג", name: "Gimel" },
+        { letter: "ה", name: "Hei" },
+        { letter: "פ", name: "Pei" }
+      ];
+      const candles = [];
+      const nightButtons = [];
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let dreidelFaceIndex = 0;
+      let dreidelSpinning = false;
+      let dreidelLying = false;
+      let storageError = false;
+      let completed = loadProgress();
+      let litCandlesByNight = loadCandleProgress();
+      completed.forEach(night => {
+        const litCandles = getLitCandles(night);
+        for (let index = 0; index < night; index += 1) litCandles.add(index);
+      });
+      let selectedNight = nextNight();
+      carryForwardLitCandles(selectedNight);
+      let lightingInProgress = false;
+      let lightingNight = null;
+      let manualMatchStrikes = 0;
+      let manualMatchLit = false;
+      let manualMatchConsumed = false;
+      let manualMatchBurnTimer = null;
+      let manualMatchSparkTimer = null;
+      let draggingManualMatch = false;
+      let manualMatchPointerId = null;
+      let manualMatchOffsetX = 0;
+      let manualMatchOffsetY = 0;
+      let manualMatchPreviousHeadX = 0;
+      let manualMatchPreviousHeadY = 0;
+      let manualMatchStrikerEntrySide = 0;
+      let manualMatchHadStrikerSwipe = false;
+
+      document.getElementById("today").textContent = new Intl.DateTimeFormat(undefined, {
+        weekday: "long", month: "long", day: "numeric"
+      }).format(new Date());
+
+      for (let night = 1; night <= 8; night += 1) {
+        const candle = document.createElement("button");
+        candle.className = "candle";
+        candle.type = "button";
+        candle.setAttribute("aria-label", `Candle ${night}, unlit`);
+        candle.setAttribute("aria-pressed", "false");
+        candle.innerHTML = '<span class="wax" aria-hidden="true"><span class="flame" aria-hidden="true"></span><span class="wick" aria-hidden="true"></span><span class="wax-drop"></span></span><span class="candle-number" aria-hidden="true">' + night + "</span>";
+        candle.addEventListener("click", () => {
+          if (lightingInProgress) return;
+          const nightToLight = selectNightForCandle(night);
+          lightCandles(nightToLight, [night - 1]);
+        });
+        candleRow.appendChild(candle);
+        candles.push(candle);
+
+        const nightButton = document.createElement("button");
+        nightButton.className = "night";
+        nightButton.type = "button";
+        nightButton.textContent = String(night);
+        nightButton.setAttribute("aria-label", `Night ${night}${completed.includes(night) ? ", completed" : ""}`);
+        nightButton.setAttribute("aria-pressed", "false");
+        nightButton.addEventListener("click", () => selectNight(night));
+        nightPicker.appendChild(nightButton);
+        nightButtons.push(nightButton);
+      }
+
+      lightButton.addEventListener("click", () => {
+        const litCandles = getLitCandles(selectedNight);
+        const remaining = [];
+        for (let index = selectedNight - 1; index >= 0; index -= 1) {
+          if (!litCandles.has(index)) remaining.push(index);
+        }
+        lightCandles(selectedNight, remaining);
+      });
+
+      dreidelSpinButton.addEventListener("click", spinDreidel);
+
+      manualMatch.addEventListener("pointerdown", startManualMatchDrag);
+      manualMatch.addEventListener("pointermove", moveManualMatch);
+      manualMatch.addEventListener("pointerup", finishManualMatchDrag);
+      manualMatch.addEventListener("pointercancel", cancelManualMatchDrag);
+      manualMatch.addEventListener("keydown", event => {
+        if ((event.key === "Enter" || event.key === " ") && !event.repeat && !lightingInProgress
+          && !manualMatchLit && !manualMatch.classList.contains("is-crumbling")) {
+          event.preventDefault();
+          recordManualMatchStrike();
+        }
+      });
+
+      resetButton.addEventListener("click", () => {
+        if (lightingInProgress) return;
+        completed = [];
+        litCandlesByNight = new Map();
+        for (let night = 1; night <= 8; night += 1) litCandlesByNight.set(night, new Set());
+        saveProgress();
+        saveCandleProgress();
+        if (manualMatchBurnTimer !== null) window.clearTimeout(manualMatchBurnTimer);
+        manualMatchBurnTimer = null;
+        if (manualMatchSparkTimer !== null) window.clearTimeout(manualMatchSparkTimer);
+        manualMatchSparkTimer = null;
+        matchbox.classList.remove("is-struck", "is-rubbing");
+        resetManualMatchPosition();
+        manualMatchStrikes = 0;
+        manualMatchLit = false;
+        manualMatchConsumed = false;
+        manualMatchStrikerEntrySide = 0;
+        manualMatchHadStrikerSwipe = false;
+        manualMatch.classList.remove("is-lit", "is-crumbling");
+        manualMatchStatus.textContent = "No swipes yet. Swipe the match head across the striped striker to try.";
+        selectedNight = 1;
+        message.textContent = "";
+        render();
+      });
+
+      async function lightCandles(night, candleIndices, useManualMatch) {
+        if (completed.includes(night) || lightingInProgress) return;
+        const litCandles = getLitCandles(night);
+        const targets = candleIndices.filter(index => index >= 0 && index < night && !litCandles.has(index));
+        if (targets.length === 0) return;
+
+        selectedNight = night;
+        lightingNight = night;
+        lightingInProgress = true;
+        message.textContent = useManualMatch ? "The candle is catching the flame..." : "The match is on its way...";
+        render();
+
+        if (!useManualMatch) {
+          match.classList.add("is-visible");
+          await moveMatchTo(shamash.querySelector(".wick"));
+        }
+        for (const index of targets) {
+          if (!useManualMatch) await moveMatchTo(candles[index].querySelector(".wick"));
+          litCandles.add(index);
+          saveCandleProgress();
+          if (litCandles.size === night && !completed.includes(night)) {
+            completed.push(night);
+            completed.sort((a, b) => a - b);
+            saveProgress();
+          }
+          render();
+          await wait(reducedMotion ? 0 : 120);
+        }
+        if (!useManualMatch) {
+          match.classList.remove("is-visible");
+          match.style.left = "50%";
+          match.style.top = "0px";
+        }
+        lightingInProgress = false;
+        lightingNight = null;
+        message.textContent = litCandles.size === night
+          ? night === 8
+            ? "All eight nights are shining. Happy Hanukkah!"
+            : "Night " + night + " is shining. Chag sameach!"
+          : `Candle ${targets[targets.length - 1] + 1} is lit. ${litCandles.size} of ${night} candles lit.`;
+        render();
+      }
+
+      function startManualMatchDrag(event) {
+        if (lightingInProgress || manualMatch.classList.contains("is-crumbling") || event.button !== 0) return;
+        event.preventDefault();
+        manualMatchConsumed = false;
+        const bounds = manualMatch.getBoundingClientRect();
+        manualMatchOffsetX = event.clientX - bounds.left;
+        manualMatchOffsetY = event.clientY - bounds.top;
+        manualMatchPointerId = event.pointerId;
+        manualMatchStrikerEntrySide = 0;
+        manualMatchHadStrikerSwipe = false;
+        matchbox.classList.remove("is-rubbing");
+        draggingManualMatch = true;
+        manualMatch.classList.remove("is-parked");
+        manualMatch.classList.add("is-dragging");
+        manualMatch.style.left = `${bounds.left}px`;
+        manualMatch.style.top = `${bounds.top}px`;
+        manualMatch.setPointerCapture(event.pointerId);
+        const head = manualMatch.querySelector(".drag-match-head").getBoundingClientRect();
+        manualMatchPreviousHeadX = head.left + head.width / 2;
+        manualMatchPreviousHeadY = head.top + head.height / 2;
+      }
+
+      function moveManualMatch(event) {
+        if (!draggingManualMatch || event.pointerId !== manualMatchPointerId) return;
+        if (manualMatchConsumed || lightingInProgress) return;
+        manualMatch.style.left = `${event.clientX - manualMatchOffsetX}px`;
+        manualMatch.style.top = `${event.clientY - manualMatchOffsetY}px`;
+        if (!manualMatchLit) trackManualMatchStrikerSwipe();
+        if (!manualMatchLit) return;
+        const candleIndex = findCandleNearManualMatch();
+        if (candleIndex < 0) return;
+        const nightToLight = Math.max(selectedNight, candleIndex + 1);
+        if (getLitCandles(nightToLight).has(candleIndex)) return;
+        manualMatchConsumed = true;
+        lightCandleWithManualMatch(candleIndex);
+      }
+
+      function trackManualMatchStrikerSwipe() {
+        const head = manualMatch.querySelector(".drag-match-head").getBoundingClientRect();
+        const striker = matchbox.querySelector(".matchbox-striker").getBoundingClientRect();
+        const currentX = head.left + head.width / 2;
+        const currentY = head.top + head.height / 2;
+        const currentYOnStriker = currentY >= striker.top && currentY <= striker.bottom;
+        const headTouchesStriker = head.right >= striker.left && head.left <= striker.right
+          && head.bottom >= striker.top && head.top <= striker.bottom;
+        let completedSwipe = false;
+
+        matchbox.classList.toggle("is-rubbing", headTouchesStriker);
+        if (currentYOnStriker && manualMatchPreviousHeadY >= striker.top && manualMatchPreviousHeadY <= striker.bottom) {
+          if (manualMatchStrikerEntrySide === 0) {
+            if (manualMatchPreviousHeadX < striker.left && currentX > striker.right) {
+              completedSwipe = true;
+            } else if (manualMatchPreviousHeadX > striker.right && currentX < striker.left) {
+              completedSwipe = true;
+            } else if (manualMatchPreviousHeadX < striker.left && currentX >= striker.left && currentX <= striker.right) {
+              manualMatchStrikerEntrySide = -1;
+            } else if (manualMatchPreviousHeadX > striker.right && currentX <= striker.right && currentX >= striker.left) {
+              manualMatchStrikerEntrySide = 1;
+            }
+          } else if (manualMatchStrikerEntrySide === -1) {
+            if (currentX > striker.right) completedSwipe = true;
+            else if (currentX < striker.left) manualMatchStrikerEntrySide = 0;
+          } else if (manualMatchStrikerEntrySide === 1) {
+            if (currentX < striker.left) completedSwipe = true;
+            else if (currentX > striker.right) manualMatchStrikerEntrySide = 0;
+          }
+        } else {
+          manualMatchStrikerEntrySide = 0;
+        }
+
+        manualMatchPreviousHeadX = currentX;
+        manualMatchPreviousHeadY = currentY;
+        if (completedSwipe) {
+          manualMatchHadStrikerSwipe = true;
+          manualMatchStrikerEntrySide = 0;
+          matchbox.classList.remove("is-rubbing");
+          recordManualMatchStrike();
+        }
+      }
+
+      async function finishManualMatchDrag(event) {
+        if (!draggingManualMatch || event.pointerId !== manualMatchPointerId) return;
+        draggingManualMatch = false;
+        manualMatchPointerId = null;
+
+        if (manualMatchConsumed) {
+          parkManualMatchPosition();
+          manualMatchConsumed = false;
+          return;
+        }
+
+        if (manualMatch.classList.contains("is-crumbling")) {
+          resetManualMatchPosition();
+          return;
+        }
+
+        if (manualMatchLit) {
+          const candleIndex = findCandleNearManualMatch();
+          if (candleIndex < 0) {
+            parkManualMatchPosition();
+            manualMatchStatus.textContent = "Match lit! Hover its burning tip near an unlit candle wick.";
+            return;
+          }
+          const nightToLight = Math.max(selectedNight, candleIndex + 1);
+          if (getLitCandles(nightToLight).has(candleIndex)) {
+            parkManualMatchPosition();
+            manualMatchStatus.textContent = "That candle is already lit. Hover over an unlit wick instead.";
+            return;
+          }
+          manualMatchConsumed = true;
+          await lightCandleWithManualMatch(candleIndex);
+          parkManualMatchPosition();
+          manualMatchConsumed = false;
+          return;
+        }
+
+        matchbox.classList.remove("is-rubbing");
+        resetManualMatchPosition();
+        if (!manualMatchHadStrikerSwipe) {
+          manualMatchStatus.textContent = "Swipe the match head across the striped striker. Dropping it on the box alone will not make a spark.";
+        }
+      }
+
+      function cancelManualMatchDrag(event) {
+        if (!draggingManualMatch || event.pointerId !== manualMatchPointerId) return;
+        draggingManualMatch = false;
+        manualMatchPointerId = null;
+        matchbox.classList.remove("is-rubbing");
+        manualMatchStrikerEntrySide = 0;
+        const candleWasLit = manualMatchConsumed;
+        manualMatchConsumed = false;
+        if (candleWasLit) parkManualMatchPosition();
+        else resetManualMatchPosition();
+      }
+
+      async function lightCandleWithManualMatch(candleIndex) {
+        const nightToLight = selectNightForCandle(candleIndex + 1);
+        if (getLitCandles(nightToLight).has(candleIndex)) {
+          manualMatchStatus.textContent = "That candle is already lit. Hover over an unlit wick instead.";
+          render();
+          return;
+        }
+        await lightCandles(nightToLight, [candleIndex], true);
+        manualMatchStatus.textContent = `Candle ${candleIndex + 1} lit. The match is still burning; hover it over another unlit wick.`;
+        render();
+      }
+
+      function resetManualMatchPosition() {
+        manualMatch.classList.remove("is-dragging", "is-parked");
+        manualMatch.style.left = "";
+        manualMatch.style.top = "";
+      }
+
+      function parkManualMatchPosition() {
+        const matchBounds = manualMatch.getBoundingClientRect();
+        const playgroundBounds = manualMatch.parentElement.getBoundingClientRect();
+        manualMatch.classList.remove("is-dragging");
+        manualMatch.classList.add("is-parked");
+        manualMatch.style.left = `${matchBounds.left - playgroundBounds.left}px`;
+        manualMatch.style.top = `${matchBounds.top - playgroundBounds.top}px`;
+      }
+
+      function selectNightForCandle(candleNight) {
+        const nightToSelect = Math.max(selectedNight, candleNight);
+        if (nightToSelect === selectedNight) return selectedNight;
+        carryForwardLitCandles(nightToSelect);
+        selectedNight = nightToSelect;
+        message.textContent = "";
+        render();
+        return selectedNight;
+      }
+
+      function carryForwardLitCandles(nightToSelect) {
+        const nextNightCandles = getLitCandles(nightToSelect);
+        let progressChanged = false;
+        for (let night = 1; night < nightToSelect; night += 1) {
+          getLitCandles(night).forEach(index => {
+            if (index < nightToSelect && !nextNightCandles.has(index)) {
+              nextNightCandles.add(index);
+              progressChanged = true;
+            }
+          });
+        }
+        if (progressChanged) saveCandleProgress();
+      }
+
+      function findCandleNearManualMatch() {
+        const flame = manualMatch.querySelector(".drag-match-flame").getBoundingClientRect();
+        const flameX = flame.left + flame.width / 2;
+        const flameY = flame.top + flame.height / 2;
+        let closestIndex = -1;
+        let closestDistance = 42;
+        candles.forEach((candle, index) => {
+          const wick = candle.querySelector(".wick").getBoundingClientRect();
+          const distance = Math.hypot(flameX - (wick.left + wick.width / 2), flameY - (wick.top + wick.height / 2));
+          if (distance <= closestDistance) {
+            closestIndex = index;
+            closestDistance = distance;
+          }
+        });
+        return closestIndex;
+      }
+
+      function recordManualMatchStrike() {
+        manualMatchStrikes += 1;
+        if (manualMatchSparkTimer !== null) window.clearTimeout(manualMatchSparkTimer);
+        matchbox.classList.remove("is-struck");
+        void matchbox.offsetWidth;
+        matchbox.classList.add("is-struck");
+        manualMatchSparkTimer = window.setTimeout(() => {
+          matchbox.classList.remove("is-struck");
+          manualMatchSparkTimer = null;
+        }, 450);
+        if (Math.random() < 1 / 3) {
+          if (manualMatchBurnTimer !== null) window.clearTimeout(manualMatchBurnTimer);
+          manualMatchBurnTimer = null;
+          manualMatchLit = true;
+          manualMatchStrikes = 0;
+          manualMatch.classList.remove("is-crumbling");
+          manualMatch.classList.add("is-lit");
+          manualMatchStatus.textContent = "Match lit! It will burn for a little while; hover its tip near unlit wicks to light several candles.";
+          manualMatchBurnTimer = window.setTimeout(burnOutManualMatch, MANUAL_MATCH_BURN_TIME);
+          render();
+          return;
+        }
+        manualMatchStatus.textContent = `No spark on swipe ${manualMatchStrikes}. Swipe across the striker again; each swipe has a 1-in-3 chance to light the match.`;
+        render();
+      }
+
+      function burnOutManualMatch() {
+        manualMatchBurnTimer = null;
+        if (!manualMatchLit) return;
+        manualMatchLit = false;
+        manualMatchStrikes = 0;
+        if (draggingManualMatch) {
+          draggingManualMatch = false;
+          manualMatchPointerId = null;
+          manualMatchConsumed = false;
+          parkManualMatchPosition();
+        }
+        manualMatch.classList.remove("is-lit");
+        manualMatch.classList.add("is-crumbling");
+        manualMatchStatus.textContent = "The match burned out and crumbled. Strike a fresh match to continue.";
+        render();
+        manualMatchBurnTimer = window.setTimeout(() => {
+          manualMatch.classList.remove("is-crumbling");
+          resetManualMatchPosition();
+          manualMatchBurnTimer = null;
+        }, 850);
+      }
+
+      function selectNight(night) {
+        if (lightingInProgress) return;
+        if (night > selectedNight) carryForwardLitCandles(night);
+        selectedNight = night;
+        message.textContent = "";
+        render();
+      }
+
+      function moveMatchTo(target) {
+        const targetRect = target.getBoundingClientRect();
+        const stageRect = stage.getBoundingClientRect();
+        match.style.left = `${targetRect.left - stageRect.left + targetRect.width / 2}px`;
+        match.style.top = `${targetRect.top - stageRect.top + targetRect.height / 2 + 22}px`;
+        return wait(reducedMotion ? 0 : 380);
+      }
+
+      function wait(duration) {
+        return new Promise(resolve => window.setTimeout(resolve, duration));
+      }
+
+      function nextNight() {
+        for (let night = 1; night <= 8; night += 1) {
+          if (!completed.includes(night)) return night;
+        }
+        return 8;
+      }
+
+      function render() {
+        const isCompleted = completed.includes(selectedNight);
+        const litCandles = getLitCandles(selectedNight);
+        candles.forEach((candle, index) => {
+          const lit = index < selectedNight && litCandles.has(index);
+          candle.classList.toggle("is-lit", lit);
+          candle.setAttribute("aria-pressed", String(lit));
+          candle.setAttribute("aria-label", `Candle ${index + 1}, ${lit ? "lit" : "unlit"}`);
+          candle.disabled = lightingInProgress;
+        });
+        shamash.classList.toggle("is-lit", litCandles.size > 0 || (lightingInProgress && lightingNight === selectedNight));
+        nightButtons.forEach((button, index) => {
+          const night = index + 1;
+          button.setAttribute("aria-pressed", String(night === selectedNight));
+          button.classList.toggle("is-done", completed.includes(night));
+          button.setAttribute("aria-label", `Night ${night}${completed.includes(night) ? ", completed" : ""}`);
+          button.disabled = lightingInProgress;
+        });
+        lightButton.disabled = isCompleted || lightingInProgress;
+        lightButton.textContent = lightingInProgress
+          ? "Lighting candles..."
+          : isCompleted
+            ? `Night ${selectedNight} is lit`
+            : litCandles.size > 0
+              ? `Light remaining ${selectedNight - litCandles.size} candle${selectedNight - litCandles.size === 1 ? "" : "s"}`
+              : `Light ${selectedNight === 1 ? "tonight's candle" : "night " + selectedNight + " candles"}`;
+        resetButton.disabled = lightingInProgress;
+        manualMatch.disabled = lightingInProgress && !draggingManualMatch;
+        manualMatch.setAttribute("aria-pressed", String(manualMatchLit));
+        manualMatch.setAttribute("aria-label", manualMatchLit
+          ? "Lit match. Drag its flame near an unlit candle wick to light it without releasing."
+          : "Unlit match. Swipe its head across the striped striker; each swipe has a 1-in-3 chance to light it.");
+        progress.innerHTML = `<strong>${completed.length} of 8 nights lit</strong> · Your progress is saved on this device`;
+        if (storageError) message.textContent = "Progress could not be loaded or saved in this browser.";
+      }
+
+      function spinDreidel() {
+        if (dreidelSpinning) return;
+        dreidelSpinning = true;
+        dreidelSpinButton.disabled = true;
+        const resultIndex = Math.floor(Math.random() * dreidelFaces.length);
+        const result = dreidelFaces[resultIndex];
+        dreidelResult.textContent = "The dreidel is spinning...";
+        dreidelPlayArea.setAttribute("aria-label", "Dreidel spinning");
+
+        const finishSpin = () => {
+          dreidelModel.classList.remove("is-spinning");
+          dreidelFaceIndex = resultIndex;
+          dreidelLying = true;
+          dreidelModel.style.setProperty("--face-angle", `${-resultIndex * 90}deg`);
+          dreidelModel.style.setProperty("--rest-tilt", "90deg");
+          dreidelPlayArea.setAttribute("aria-label", `Dreidel landed on ${result.letter}, ${result.name}`);
+          dreidelResult.textContent = `It landed on ${result.letter} (${result.name}).`;
+          dreidelSpinButton.disabled = false;
+          dreidelSpinning = false;
+        };
+
+        if (reducedMotion) {
+          finishSpin();
+          return;
+        }
+
+        dreidelModel.style.setProperty("--spin-start-tilt", `${dreidelLying ? 90 : 0}deg`);
+        dreidelModel.style.setProperty("--spin-from", `${-dreidelFaceIndex * 90}deg`);
+        dreidelModel.style.setProperty("--spin-end", `${1800 - resultIndex * 90}deg`);
+        dreidelModel.classList.remove("is-spinning");
+        void dreidelModel.offsetWidth;
+        dreidelModel.addEventListener("animationend", event => {
+          if (event.target === dreidelModel) finishSpin();
+        }, { once: true });
+        dreidelModel.classList.add("is-spinning");
+      }
+
+      function loadProgress() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+          if (!Array.isArray(saved)) return [];
+          return [...new Set(saved.filter(night => Number.isInteger(night) && night >= 1 && night <= 8))].sort((a, b) => a - b);
+        } catch (error) {
+          storageError = true;
+          return [];
+        }
+      }
+
+      function loadCandleProgress() {
+        const progressByNight = new Map();
+        for (let night = 1; night <= 8; night += 1) progressByNight.set(night, new Set());
+        try {
+          const saved = JSON.parse(localStorage.getItem(CANDLE_STORAGE_KEY) || "{}");
+          if (!saved || typeof saved !== "object" || Array.isArray(saved)) return progressByNight;
+          for (let night = 1; night <= 8; night += 1) {
+            const indices = saved[night];
+            if (Array.isArray(indices)) {
+              progressByNight.set(night, new Set(indices.filter(index => Number.isInteger(index) && index >= 0 && index < night)));
+            }
+          }
+        } catch (error) {
+          storageError = true;
+        }
+        return progressByNight;
+      }
+
+      function getLitCandles(night) {
+        if (!litCandlesByNight.has(night)) litCandlesByNight.set(night, new Set());
+        return litCandlesByNight.get(night);
+      }
+
+      function saveCandleProgress() {
+        const progressByNight = {};
+        for (let night = 1; night <= 8; night += 1) {
+          progressByNight[night] = [...getLitCandles(night)];
+        }
+        try {
+          localStorage.setItem(CANDLE_STORAGE_KEY, JSON.stringify(progressByNight));
+        } catch (error) {
+          storageError = true;
+        }
+      }
+
+      function saveProgress() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(completed));
+        } catch (error) {
+          storageError = true;
+        }
+      }
+
+      render();
+    })();
+  </script>
+</body>
+</html>
